@@ -11,7 +11,7 @@ import Felmeddelande from "./components/Felmeddelande.tsx";
 import { hamtaPrylar } from "./api/prylar.ts";
 import { toggleFavorit } from "./utils/favoriter.ts";
 import { filtreraPrylar, tomtFilter } from "./utils/filter.ts";
-import type { Filter as FilterTyp, Hamtning, Lan, LanAction } from "./types.ts";
+import type { Filter as FilterTyp, Hamtning } from "./types.ts";
 import { lanReducer } from "./utils/lanReducer.ts";
 
 export default function App() {
@@ -23,7 +23,7 @@ export default function App() {
   // const lan: Lan[] = [];
   // const dispatch = (action: LanAction) => void action;
   const [lan, dispatch] = useReducer(lanReducer, []);
-  
+
   const [filter, setFilter] = useState<FilterTyp>(tomtFilter);
   // Ett state för hela hämtningen: laddar, fel eller klar (med data).
   const [hamtning, setHamtning] = useState<Hamtning>({ status: "laddar" });
